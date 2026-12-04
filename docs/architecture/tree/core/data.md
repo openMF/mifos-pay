@@ -2,7 +2,7 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DATA.md`
-> **Measured:** 128 Kotlin files, 9 test files
+> **Measured:** 129 Kotlin files, 10 test files
 
 ## Codegen contracts owned here
 
@@ -25,7 +25,7 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/data sha=e93a0f6b0a053bab1f9597244dc543e253a698eb -->
+<!-- api-docs:begin module=core/data sha=08c3ae597237880ccae21e297059a80c1d868890 -->
 ## API reference
 
 _Generated from `core/data` at tree `e93a0f6b0a05` by `scripts/docs/api-docs-gen.sh`._
