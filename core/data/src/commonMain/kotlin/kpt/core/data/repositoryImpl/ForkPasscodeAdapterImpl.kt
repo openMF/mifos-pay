@@ -10,6 +10,7 @@
 package kpt.core.data.repositoryImpl
 
 import com.russhwolf.settings.Settings
+import kpt.core.base.data.annotation.FromQualifier
 import kpt.core.base.data.annotation.RepositoryBinding
 import org.mifos.authenticator.passcode.PasscodeStorageAdapter
 
@@ -23,6 +24,13 @@ const val PASSCODE_STORAGE_KEY = "org.mifospay.mifos.passcode"
  * ([BiometricsSetupAdapterImpl]) since v2.2.0 of the library decoupled the
  * two surfaces.
  *
+ * The passcode is kept in the encrypted `named("secure")` store
+ * ([secureSettings]). Builds before MW-350 wrote it to the plain store
+ * ([settings]); [loadPasscode] copies such a value into the secure store, so
+ * existing users keep their passcode. The plaintext copy is deleted on a later
+ * launch, once the secure store has returned the value: on the web that store
+ * persists asynchronously, or not at all when WebCrypto is unavailable.
+ *
  * **Called by the library only.** App code should not invoke these methods
  * directly — they're the contract the passcode library uses to persist its
  * state. App-side reads of "is a passcode set" should go via
@@ -35,18 +43,33 @@ const val PASSCODE_STORAGE_KEY = "org.mifospay.mifos.passcode"
 @RepositoryBinding(binds = PasscodeStorageAdapter::class)
 class ForkPasscodeAdapterImpl(
     private val settings: Settings,
+    @FromQualifier("secure") private val secureSettings: Settings,
 ) : PasscodeStorageAdapter {
+    /** Whether the secure value was copied by this instance, so it may not be persisted yet. */
+    private var copiedThisSession = false
+
     override fun savePasscode(passcode: String) {
-        settings.putString(PASSCODE_STORAGE_KEY, passcode)
+        secureSettings.putString(PASSCODE_STORAGE_KEY, passcode)
+        settings.remove(PASSCODE_STORAGE_KEY)
     }
 
     override fun loadPasscode(): String? {
-        val passcode = settings.getString(PASSCODE_STORAGE_KEY, "")
-        if (passcode.isBlank()) return null
-        return passcode
+        val passcode = secureSettings.getString(PASSCODE_STORAGE_KEY, "")
+        if (passcode.isNotBlank()) {
+            if (!copiedThisSession) settings.remove(PASSCODE_STORAGE_KEY)
+            return passcode
+        }
+
+        return settings.getString(PASSCODE_STORAGE_KEY, "")
+            .takeIf { it.isNotBlank() }
+            ?.also { legacy ->
+                copiedThisSession = true
+                secureSettings.putString(PASSCODE_STORAGE_KEY, legacy)
+            }
     }
 
     override fun deletePasscode() {
+        secureSettings.remove(PASSCODE_STORAGE_KEY)
         settings.remove(PASSCODE_STORAGE_KEY)
     }
 }

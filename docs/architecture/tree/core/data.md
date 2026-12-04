@@ -2,7 +2,7 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DATA.md`
-> **Measured:** 128 Kotlin files, 9 test files
+> **Measured:** 129 Kotlin files, 10 test files
 
 ## Codegen contracts owned here
 
@@ -25,10 +25,10 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/data sha=e93a0f6b0a053bab1f9597244dc543e253a698eb -->
+<!-- api-docs:begin module=core/data sha=c7daf9559a7c30980f6ef64a3a54fff609817848 -->
 ## API reference
 
-_Generated from `core/data` at tree `e93a0f6b0a05` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/data` at tree `c7daf9559a7c` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/di/ForkRepositoryModule.kt`
@@ -1844,6 +1844,20 @@ class ForkPasscodeAdapterImpl(
 ```
 `PasscodeStorageAdapter` implementation backed by `com.russhwolf.settings.Settings`. Single-key layout — just the passcode itself.
 
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/repositoryImpl/ForkPasscodeAdapterImplTest.kt:21</code></summary>
+
+```kotlin
+    private val plain = FakeSettings()
+    private val secure = FakeSettings()
+    private val adapter = ForkPasscodeAdapterImpl(settings = plain, secureSettings = secure)
+
+    @Test
+    fun `saved passcode goes to the secure store only`() {
+        adapter.savePasscode("1234")
+```
+
+</details>
+
 ### `core/data/src/commonMain/kotlin/kpt/core/data/repositoryImpl/InterBankRepositoryImpl.kt`
 
 ```kotlin
@@ -2166,5 +2180,5 @@ Creates a `MutableSharedFlow` with a buffer of `Int.MAX_VALUE` and the given `re
 
 ---
 
-_91 type(s), 323 function(s)/property(ies); 360 carry KDoc at source; 6 authored example(s); 63 live call site(s)._
+_91 type(s), 323 function(s)/property(ies); 360 carry KDoc at source; 6 authored example(s); 64 live call site(s)._
 <!-- api-docs:end -->
