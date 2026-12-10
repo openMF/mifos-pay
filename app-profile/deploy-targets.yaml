@@ -122,7 +122,7 @@ targets:
     tier: 1
     requires_confirm: false
   - canonical_name: web-cloudflare-pages
-    enabled: false
+    enabled: true
     tier: 2
     requires_confirm: false
   - canonical_name: web-netlify

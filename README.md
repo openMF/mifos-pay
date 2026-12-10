@@ -44,6 +44,9 @@ Following recommended architecture and design patterns, the application is devel
 ### Demo Credentials
 Access the Mifos Pay demo credentials on our [Jira Wiki page](https://mifosforge.jira.com/wiki/spaces/MP/pages/4537024513/Welcome+to+the+Mifos+Mobile+Apps+Community#%F0%9F%92%B8-Mifos-Wallet-(Mifos-Pay).1).
 
+### Try the Web App
+A hosted build of the web app runs at **[mifos-pay-demo.pages.dev](https://mifos-pay-demo.pages.dev)** — try Mifos Pay in your browser with no setup. It is wired to the Mifos/Fineract **demo** backend using the demo credentials above, so it is for evaluation only — no real money or accounts are involved.
+
 ### Join Us on Slack
 Mifos boasts an active and vibrant contributor community, Please join us on [slack](https://join.slack.com/t/mifos/shared_invite/zt-2f4nr6tk3-ZJlHMi1lc0R19FFEHxdvng). Once you've joined the mifos slack community, please join the `#mifos-pay` channel to engage with mifos-pay development. If you encounter any difficulties joining our Slack channel, please don't hesitate to open an issue. This will allow us to assist you promptly or send you an invitation.
 
