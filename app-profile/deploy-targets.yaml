@@ -52,7 +52,7 @@ targets:
     tier: 1
     requires_confirm: false
   - canonical_name: android-play-production
-    enabled: false
+    enabled: true
     tier: 1
     requires_confirm: true
   - canonical_name: android-sync-listing

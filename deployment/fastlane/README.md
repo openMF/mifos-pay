@@ -258,6 +258,38 @@ See openMF/ios-provisioning-profile/cert-renewal.sh for a standalone bash runner
 that also works outside of this Fastlane context (e.g. from ios-provisioning-profile).
 
 
+### ios deployIpaOnFirebase
+
+```sh
+[bundle exec] fastlane ios deployIpaOnFirebase
+```
+
+Upload iOS IPA to Firebase App Distribution (parameterized on flavor + build_type)
+
+### ios deployProdIpaOnFirebase
+
+```sh
+[bundle exec] fastlane ios deployProdIpaOnFirebase
+```
+
+Alias: prod release iOS IPA → Firebase (delegates to deployIpaOnFirebase)
+
+### ios deployDemoIpaOnFirebase
+
+```sh
+[bundle exec] fastlane ios deployDemoIpaOnFirebase
+```
+
+Alias: demo release iOS IPA → Firebase (delegates to deployIpaOnFirebase)
+
+### ios deploy_on_firebase
+
+```sh
+[bundle exec] fastlane ios deploy_on_firebase
+```
+
+Legacy alias: iOS IPA → Firebase (delegates to deployIpaOnFirebase, defaults flavor: :prod)
+
 ### ios frame_ios_screenshots
 
 ```sh
