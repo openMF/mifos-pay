@@ -40,6 +40,20 @@
         android:name="com.google.android.gms.permission.AD_ID"
         tools:node="remove" />
 
+    <!--
+    cmp-clipboard (io.github.mobilebytelabs:cmp-clipboard) ships a clipboard-MONITORING
+    foreground service that auto-registers via an InitProvider + a BOOT_COMPLETED receiver.
+    Mifos Pay uses only the ordinary copy/paste clipboard manager (LocalClipboardManager) and
+    NEVER the monitor. A clipboard-surveillance special-use foreground service in a wallet is a
+    Play policy red flag (FOREGROUND_SERVICE_SPECIAL_USE needs a written justification) and a
+    privacy liability, so we strip the permission and the three components below. The monitor
+    should be opt-in upstream in kmptoolkit; tracked separately. The base FOREGROUND_SERVICE
+    permission is intentionally KEPT (WorkManager owns it).
+    -->
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+        tools:node="remove" />
+
     <application
         android:name="cmp.android.app.AndroidApp"
         android:allowBackup="false"
@@ -135,6 +149,20 @@
                 android:name="autoStoreLocales"
                 android:value="true" />
         </service>
+
+        <!-- Strip cmp-clipboard's auto-registered clipboard-monitor foreground service +
+             its InitProvider (auto-start on launch) + its BOOT_COMPLETED receiver. See the
+             FOREGROUND_SERVICE_SPECIAL_USE removal note above. Copy/paste still works. -->
+        <service
+            android:name="com.mobilebytelabs.kmptoolkit.clipboard.monitor.ClipboardMonitorService"
+            tools:node="remove" />
+        <provider
+            android:name="com.mobilebytelabs.kmptoolkit.clipboard.ClipboardInitProvider"
+            android:authorities="${applicationId}.kmptoolkit.clipboard.init"
+            tools:node="remove" />
+        <receiver
+            android:name="com.mobilebytelabs.kmptoolkit.clipboard.monitor.ClipboardBootReceiver"
+            tools:node="remove" />
     </application>
 
 </manifest>
