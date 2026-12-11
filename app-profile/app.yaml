@@ -53,15 +53,18 @@ network:
   # third party sees the traffic. An https:// URL names an external relay instead, which is a
   # third-party processor (declare it in the privacy policy). Omit for none. Hosts without a relay
   # (GitHub Pages) cannot serve `/cors`, so proxied calls fail there and the screen shows its error.
-  # Web builds reach the Fineract servers through the relay on the Cloudflare Pages site (cmp-web
-  # _worker.js): the servers do not answer CORS for a browser origin. The same build is also served from
-  # GitHub Pages, which cannot run the worker, so the relay is named absolutely and that origin is
-  # allowed to use it. `hosts` adds the servers a user can switch to at runtime.
+  # We use the SAME-ORIGIN path `/cors`: the web app is served from the Cloudflare Pages site
+  # (mifos-pay-demo.pages.dev), whose _worker.js answers `/cors` on the same origin, so no CORS preflight
+  # applies and the relay follows the deployment to any domain (custom domain, renamed project) without a
+  # rebuild. `fallbackToDirect` is on for a same-origin relay, so a host without the worker degrades to a
+  # direct call rather than failing. `allowed_origins` is empty because no other origin calls this relay
+  # cross-origin (the former GitHub Pages dual-host copy is retired — it cannot run the worker).
+  # `hosts` adds the servers a user can switch to at runtime.
   web_cors:
     mode: relay
-    relay: https://mifos-pay.pages.dev/cors
+    relay: /cors
     hosts: ["*.mifos.community", "*.openmf.org", "apis.flexcore.mx"]
-    allowed_origins: ["https://openmf.github.io"]
+    allowed_origins: []
   # Declarative access-point topology — every REST + Supabase endpoint the app talks to, in ONE place.
   # Apache Fineract serves the same resources on two APIs: the staff API and the customer self-service
   # API (`/self/`), with different auth. Each is its own access point; an API type served by both lists

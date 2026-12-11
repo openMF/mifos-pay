@@ -616,7 +616,7 @@ How much of an HTTP exchange may be written to the device log. Ordered least to 
     val policy: NetworkPolicy = NetworkPolicy(
         releaseLogging = HttpLogDetail.NONE,
         debugLogging = HttpLogDetail.BODY,
-        webCorsProxy = "https://mifos-pay.pages.dev/cors",
+        webCorsProxy = "/cors",
         webCorsMode = kpt.core.base.network.WebCorsMode.RELAY,
         webCorsAllowlist = listOf(
 ```
@@ -632,7 +632,7 @@ How a WEB build reaches servers that do not answer CORS for the site's origin â€
 
 ```kotlin
         debugLogging = HttpLogDetail.BODY,
-        webCorsProxy = "https://mifos-pay.pages.dev/cors",
+        webCorsProxy = "/cors",
         webCorsMode = kpt.core.base.network.WebCorsMode.RELAY,
         webCorsAllowlist = listOf(
             "mifos-bank-2.mifos.community",
@@ -655,7 +655,7 @@ App-wide network privacy policy â€” GENERATED from `app-profile/app.yaml#network
     val policy: NetworkPolicy = NetworkPolicy(
         releaseLogging = HttpLogDetail.NONE,
         debugLogging = HttpLogDetail.BODY,
-        webCorsProxy = "https://mifos-pay.pages.dev/cors",
+        webCorsProxy = "/cors",
         webCorsMode = kpt.core.base.network.WebCorsMode.RELAY,
 ```
 

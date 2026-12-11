@@ -82,7 +82,7 @@ object AppAccessPoints {
     val policy: NetworkPolicy = NetworkPolicy(
         releaseLogging = HttpLogDetail.NONE,
         debugLogging = HttpLogDetail.BODY,
-        webCorsProxy = "https://mifos-pay.pages.dev/cors",
+        webCorsProxy = "/cors",
         webCorsMode = kpt.core.base.network.WebCorsMode.RELAY,
         webCorsAllowlist = listOf(
             "mifos-bank-2.mifos.community",
