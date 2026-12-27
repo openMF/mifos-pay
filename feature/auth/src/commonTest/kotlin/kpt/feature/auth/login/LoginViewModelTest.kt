@@ -37,6 +37,7 @@ import kpt.core.model.instance.InterbankServer
 import kpt.core.model.instance.ServerInstance
 import kpt.core.network.main.config.InstanceConfigManager
 import kpt.feature.auth.generated.resources.Res
+import kpt.feature.auth.generated.resources.feature_auth_error_client_unavailable
 import kpt.feature.auth.generated.resources.feature_auth_error_login_failed
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -193,6 +194,50 @@ class LoginViewModelTest {
         // A failed authentication surfaces the login-failed error dialog.
         assertEquals(
             LoginState.DialogState.Error(Res.string.feature_auth_error_login_failed),
+            viewModel.stateFlow.value.dialogState,
+        )
+    }
+
+    /**
+     * Tests that an account without a linked client does not blame the credentials.
+     */
+    @Test
+    fun givenNoLinkedClient_whenLoginClicked_thenClientUnavailableShown() = runTest {
+        everySuspend {
+            authenticationRepository.authenticate("newUser", "validPass")
+        } returns validUserInfo(username = "newUser").copy(clients = emptyList())
+
+        viewModel.trySendAction(LoginAction.UsernameChanged("newUser"))
+        viewModel.trySendAction(LoginAction.PasswordChanged("validPass"))
+        viewModel.trySendAction(LoginAction.LoginClicked)
+        advanceUntilIdle()
+
+        assertEquals(
+            LoginState.DialogState.Error(Res.string.feature_auth_error_client_unavailable),
+            viewModel.stateFlow.value.dialogState,
+        )
+    }
+
+    /**
+     * Tests that a client lookup failure clears the session and does not blame the credentials.
+     */
+    @Test
+    fun givenClientLookupFails_whenLoginClicked_thenClientUnavailableShown() = runTest {
+        everySuspend {
+            authenticationRepository.authenticate("validUser", "validPass")
+        } returns validUserInfo(username = "validUser")
+        everySuspend { userPreferencesRepository.updateToken(any()) } returns Unit
+        everySuspend { clientRepository.getClient(any()) } throws RuntimeException("Server error")
+        everySuspend { userPreferencesRepository.logOut() } returns Unit
+
+        viewModel.trySendAction(LoginAction.UsernameChanged("validUser"))
+        viewModel.trySendAction(LoginAction.PasswordChanged("validPass"))
+        viewModel.trySendAction(LoginAction.LoginClicked)
+        advanceUntilIdle()
+
+        verifySuspend { userPreferencesRepository.logOut() }
+        assertEquals(
+            LoginState.DialogState.Error(Res.string.feature_auth_error_client_unavailable),
             viewModel.stateFlow.value.dialogState,
         )
     }
