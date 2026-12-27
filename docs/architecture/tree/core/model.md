@@ -1079,7 +1079,7 @@ data class UserInfo(
 ```
 Authenticated user details returned at login.
 
-<details><summary>Used in the template — <code>feature/auth/src/commonMain/kotlin/kpt/feature/auth/login/LoginViewModel.kt:49</code></summary>
+<details><summary>Used in the template — <code>feature/auth/src/commonMain/kotlin/kpt/feature/auth/login/LoginViewModel.kt:51</code></summary>
 
 ```kotlin
     // Submitting/Submitted/Failed lifecycle; we observe it below to drive this screen's
@@ -1119,7 +1119,7 @@ data class InterbankServer(
 ```
 Endpoint of an interbank (Mojaloop) server used for cross-bank transfers.
 
-<details><summary>Used in the template — <code>feature/auth/src/commonTest/kotlin/kpt/feature/auth/login/LoginViewModelTest.kt:61</code></summary>
+<details><summary>Used in the template — <code>feature/auth/src/commonTest/kotlin/kpt/feature/auth/login/LoginViewModelTest.kt:62</code></summary>
 
 ```kotlin
     private val userPreferencesRepository: ForkPreferencesRepository = mock {
@@ -1140,7 +1140,7 @@ data class ServerInstance(
 ```
 A Fineract backend the app can connect to, with its tenant and interbank servers.
 
-<details><summary>Used in the template — <code>feature/auth/src/commonTest/kotlin/kpt/feature/auth/login/LoginViewModelTest.kt:60</code></summary>
+<details><summary>Used in the template — <code>feature/auth/src/commonTest/kotlin/kpt/feature/auth/login/LoginViewModelTest.kt:61</code></summary>
 
 ```kotlin
     private val clientRepository: ClientRepository = mock()
@@ -1720,7 +1720,7 @@ data class Address(
 ```
 Postal address submitted when registering a client.
 
-<details><summary>Used in the template — <code>feature/auth/src/commonTest/kotlin/kpt/feature/auth/login/LoginViewModelTest.kt:282</code></summary>
+<details><summary>Used in the template — <code>feature/auth/src/commonTest/kotlin/kpt/feature/auth/login/LoginViewModelTest.kt:327</code></summary>
 
 ```kotlin
         displayName = "John Doe",
@@ -2590,7 +2590,7 @@ data class User(
 ```
 An authenticated Fineract user with credentials, roles, permissions and linked clients.
 
-<details><summary>Used in the template — <code>feature/auth/src/commonMain/kotlin/kpt/feature/auth/login/LoginViewModel.kt:128</code></summary>
+<details><summary>Used in the template — <code>feature/auth/src/commonMain/kotlin/kpt/feature/auth/login/LoginViewModel.kt:133</code></summary>
 
 ```kotlin
 
@@ -2688,7 +2688,7 @@ data class Office(
 ```
 A Fineract office (branch) that a client belongs to.
 
-<details><summary>Used in the template — <code>feature/auth/src/commonTest/kotlin/kpt/feature/auth/login/LoginViewModelTest.kt:264</code></summary>
+<details><summary>Used in the template — <code>feature/auth/src/commonTest/kotlin/kpt/feature/auth/login/LoginViewModelTest.kt:309</code></summary>
 
 ```kotlin
         authenticated = true,

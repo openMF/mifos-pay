@@ -253,7 +253,7 @@ class InstanceConfigManager(
 ```
 Provides the active Fineract server instance and interbank server, and resolves the API base URLs.
 
-<details><summary>Used in the template — <code>feature/auth/src/commonMain/kotlin/kpt/feature/auth/login/LoginViewModel.kt:33</code></summary>
+<details><summary>Used in the template — <code>feature/auth/src/commonMain/kotlin/kpt/feature/auth/login/LoginViewModel.kt:35</code></summary>
 
 ```kotlin
 class LoginViewModel(

@@ -16,6 +16,15 @@ import kpt.core.data.repository.AuthenticationRepository
 import kpt.core.data.repository.ClientRepository
 import kpt.core.datastore.prefs.ForkPreferencesRepository
 import kpt.core.model.fork.user.UserInfo
+
+/**
+ * The credentials were accepted, but the account's client could not be loaded.
+ *
+ * @param message Diagnostic message, not meant for the user.
+ * @param cause The underlying failure, if any.
+ */
+class ClientUnavailableException(message: String, cause: Throwable? = null) : IllegalStateException(message, cause)
+
 /** Logs a user in: authenticates, stores the session token and loads the client and user info into preferences. */
 @OpenForMokkery
 class LoginUseCase(
@@ -27,7 +36,8 @@ class LoginUseCase(
     /**
      * Authenticates the user, persists the session token + resolved client/user
      * info into preferences, and returns the [UserInfo] on success. Throws on any
-     * failure — the caller (LoginViewModel's SubmitHandler) maps the thrown
+     * failure, with [ClientUnavailableException] when the credentials were accepted
+     * but no client could be loaded — the caller (LoginViewModel's SubmitHandler) maps the thrown
      * exception to its Failed state and surfaces a feature StringResource. The
      * exception messages below are diagnostic (not surfaced verbatim to the user).
      */
@@ -41,7 +51,7 @@ class LoginUseCase(
         }
 
         if (userInfo.clients.isEmpty()) {
-            error("No clients found")
+            throw ClientUnavailableException("No clients found")
         }
 
         return persistSession(userInfo)
@@ -58,7 +68,7 @@ class LoginUseCase(
             }
         } catch (e: Exception) {
             userPreferencesRepository.logOut()
-            throw IllegalStateException("No client found", e)
+            throw ClientUnavailableException("No client found", e)
         }
 
         withContext(ioDispatcher) {

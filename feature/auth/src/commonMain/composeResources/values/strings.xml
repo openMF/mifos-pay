@@ -67,6 +67,7 @@
     <string name="feature_auth_error_password_required">The password field cannot be empty.</string>
     <string name="feature_auth_error_password_invalid">Your password does not meet requirements.</string>
     <string name="feature_auth_error_login_failed">Login failed. Please check your credentials and try again.</string>
+    <string name="feature_auth_error_client_unavailable">We’re having trouble logging you in. Please try again later or contact support.</string>
     <string name="feature_auth_error_confirm_password_required">The confirm password field cannot be empty.</string>
     <string name="feature_auth_error_passwords_mismatch">Passwords do not match.</string>
     <string name="feature_auth_error_address_line1_required">Please enter your address line 1.</string>

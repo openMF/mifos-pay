@@ -20,11 +20,13 @@ import kpt.core.base.store.submit.SubmitState
 import kpt.core.base.store.submit.submitHandler
 import kpt.core.common.getSerialized
 import kpt.core.common.setSerialized
+import kpt.core.domain.ClientUnavailableException
 import kpt.core.domain.LoginUseCase
 import kpt.core.model.fork.user.UserInfo
 import kpt.core.network.main.config.InstanceConfigManager
 import kpt.core.ui.fork.utils.BaseViewModel
 import kpt.feature.auth.generated.resources.Res
+import kpt.feature.auth.generated.resources.feature_auth_error_client_unavailable
 import kpt.feature.auth.generated.resources.feature_auth_error_login_failed
 import org.jetbrains.compose.resources.StringResource
 /** View model for the login screen; authenticates with username and password and drives the status dialog. */
@@ -67,11 +69,14 @@ class LoginViewModel(
                     is SubmitState.Failed -> {
                         // The resource, not its text: the screen resolves it, so the state stays
                         // synchronous and testable on every target.
+                        val message = if (submitState.error is ClientUnavailableException) {
+                            Res.string.feature_auth_error_client_unavailable
+                        } else {
+                            Res.string.feature_auth_error_login_failed
+                        }
                         mutableStateFlow.update {
                             it.copy(
-                                dialogState = LoginState.DialogState.Error(
-                                    Res.string.feature_auth_error_login_failed,
-                                ),
+                                dialogState = LoginState.DialogState.Error(message),
                             )
                         }
                         submitLogin.reset()

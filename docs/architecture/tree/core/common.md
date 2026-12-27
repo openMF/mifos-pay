@@ -387,7 +387,7 @@ annotation class Dispatcher(val forkDispatcher: ForkDispatchers)
 ```
 Koin qualifier selecting a coroutine dispatcher by `ForkDispatchers` type.
 
-<details><summary>Used in the template — <code>feature/auth/src/commonTest/kotlin/kpt/feature/auth/login/LoginViewModelTest.kt:52</code></summary>
+<details><summary>Used in the template — <code>feature/auth/src/commonTest/kotlin/kpt/feature/auth/login/LoginViewModelTest.kt:53</code></summary>
 
 ```kotlin
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -995,10 +995,10 @@ allOpen {
 
 </details>
 
-<details><summary>Used in the template — <code>core/domain/src/commonMain/kotlin/kpt/core/domain/LoginUseCase.kt:20</code></summary>
+<details><summary>Used in the template — <code>core/domain/src/commonMain/kotlin/kpt/core/domain/LoginUseCase.kt:29</code></summary>
 
 ```kotlin
-import kpt.core.model.fork.user.UserInfo
+
 /** Logs a user in: authenticates, stores the session token and loads the client and user info into preferences. */
 @OpenForMokkery
 class LoginUseCase(

@@ -22,10 +22,10 @@ ViewModels: `LoginViewModel`, `MobileVerificationViewModel`, `SignupViewModel`
 
 _Authored below this marker; regeneration never touches it._
 
-<!-- api-docs:begin module=feature/auth sha=2feada44ddbfa780cc73a2e80a0259cbe887446f -->
+<!-- api-docs:begin module=feature/auth sha=ab557597c78f018a70281c3b6657f0cace1c747b -->
 ## API reference
 
-_Generated from `feature/auth` at tree `2feada44ddbf` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/auth` at tree `ab557597c78f` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published

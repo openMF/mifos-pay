@@ -896,7 +896,7 @@ interface AuthenticationRepository
 ```
 Repository for user authentication.
 
-<details><summary>Used in the template — <code>feature/auth/src/commonTest/kotlin/kpt/feature/auth/login/LoginViewModelTest.kt:57</code></summary>
+<details><summary>Used in the template — <code>feature/auth/src/commonTest/kotlin/kpt/feature/auth/login/LoginViewModelTest.kt:58</code></summary>
 
 ```kotlin
     // wired in this module), so it cannot be `mock()`ed. Build a REAL use-case over
